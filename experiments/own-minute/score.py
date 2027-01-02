@@ -210,7 +210,8 @@ def ruled(Z, L, **how):
         for a, b in zip((put, seen, gone, new), shares(Z, L, only=few, **{**how, "cap": 1e9})):
             a[:, few] = b[:, few]
     tried = (np.abs(put) >= 1).all(0)
-    return put, np.where(tried, seen / put, np.nan), tried, few, int(gone.sum()), int(new.sum())
+    share = np.divide(seen, put, out=np.full_like(seen, np.nan), where=tried)
+    return put, share, tried, few, int(gone.sum()), int(new.sum())
 
 
 def made_up(sort, seed=0):

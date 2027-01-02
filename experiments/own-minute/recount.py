@@ -263,7 +263,9 @@ def main():
                     amount[i, kind, cue] = size[i]
                     got = estimate(World(S, {x: S.z[x] + D[x] for x in TAG}, back), kind, slides[:FEW])
                     for way in (0, 1):
-                        share[way, i, kind, cue] = (got[way][0][cue] - few[kind][way][0][cue]) / amount[i, kind, cue]
+                        change = got[way][0][cue] - few[kind][way][0][cue]
+                        value = amount[i, kind, cue]
+                        share[way, i, kind, cue] = change / value if value != 0 else np.nan
         tried = (np.abs(amount) >= 1).all(0)
         print(f"amount, answer and opposite; {endless} cells from the version without an end")
         for i in (0, 1):
